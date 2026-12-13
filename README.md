@@ -122,7 +122,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![lazydocker status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lazydocker/status_image/last_build.png)
 
-### [lazygit](lazygit.spec) v0.67.0
+### [lazygit](lazygit.spec) v0.68.0
 
 [Upstream](https://github.com/jesseduffield/lazygit)
 
@@ -146,7 +146,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![lstr status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lstr/status_image/last_build.png)
 
-### [lua-language-server](lua-language-server.spec) v3.19.2
+### [lua-language-server](lua-language-server.spec) v3.19.4
 
 [Upstream](https://github.com/LuaLS/lua-language-server)
 
