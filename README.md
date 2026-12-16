@@ -200,7 +200,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![usage status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/usage/status_image/last_build.png)
 
-### [uv](uv.spec) v0.13.15
+### [uv](uv.spec) v0.13.16
 
 [Upstream](https://github.com/astral-sh/uv)
 
