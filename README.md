@@ -14,7 +14,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![act-cli status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/act-cli/status_image/last_build.png)
 
-### [atuin](atuin.spec) v18.28.0
+### [atuin](atuin.spec) v18.29.0
 
 [Upstream](https://github.com/atuinsh/atuin)
 
@@ -158,7 +158,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![lucky-commit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/status_image/last_build.png)
 
-### [mise](mise.spec) v2026.12.11
+### [mise](mise.spec) v2026.12.12
 
 [Upstream](https://github.com/jdx/mise)
 
@@ -194,7 +194,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![topgrade status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/topgrade/status_image/last_build.png)
 
-### [usage](usage.spec) v7.6.0
+### [usage](usage.spec) v7.6.1
 
 [Upstream](https://github.com/jdx/usage)
 
