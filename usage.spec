@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:    usage
-Version: 7.6.1
+Version: 7.7.0
 Release: 1%{?dist}
 Summary: A specification for CLIs
 
