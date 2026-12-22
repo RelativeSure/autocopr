@@ -56,7 +56,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![fastly status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/fastly/status_image/last_build.png)
 
-### [fish](fish.spec) v4.9.3
+### [fish](fish.spec) v4.10.0
 
 [Upstream](https://github.com/fish-shell/fish-shell)
 
@@ -158,7 +158,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![lucky-commit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/status_image/last_build.png)
 
-### [mise](mise.spec) v2026.12.14
+### [mise](mise.spec) v2026.12.15
 
 [Upstream](https://github.com/jdx/mise)
 
