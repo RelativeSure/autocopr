@@ -2,7 +2,7 @@
 
 Name:    cilium-cli
 Version: 0.20.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: CLI to install, manage & troubleshoot Kubernetes clusters running Cilium
 
 License: Apache-2.0
@@ -30,7 +30,7 @@ go build \
     -buildmode=pie \
     -mod=readonly \
     -modcacherw \
-    -ldflags "-linkmode=external -X github.com/cilium/cilium-cli/internal/cli/cmd.Version=%{version}" \
+    -ldflags "-linkmode=external -X github.com/cilium/cilium/cilium-cli/defaults.CLIVersion=v%{version}" \
     ./cmd/cilium
 
 %install
@@ -39,7 +39,8 @@ install -D -m 0755 cilium %{buildroot}%{_bindir}/cilium
 install -D -m 0644 LICENSE %{buildroot}%{_datadir}/licenses/%{name}/LICENSE
 
 %check
-%{buildroot}%{_bindir}/cilium version
+# Fails if the version flag no longer matches the upstream variable
+%{buildroot}%{_bindir}/cilium version --client | grep -F 'v%{version}'
 
 %verifyscript
 %{_bindir}/cilium version
