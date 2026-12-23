@@ -52,3 +52,37 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
+
+  # Updates the description and install command on the COPR project page
+  update-copr-page:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          ref: master
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.15"
+
+      - name: Install dependencies
+        run: python3 -m pip install copr==2.10
+
+      # COPR_API_CONFIG is the file from https://copr.fedorainfracloud.org/api/.
+      # The key in it expires after six months.
+      - name: Update the COPR project page
+        env:
+          COPR_API_CONFIG: ${{ secrets.COPR_API_CONFIG }}
+        run: |
+          if [ -z "$COPR_API_CONFIG" ]; then
+            echo "::error::The COPR_API_CONFIG secret is not set"
+            exit 1
+          fi
+          mkdir -p ~/.config
+          (umask 077 && printf '%s\n' "$COPR_API_CONFIG" > ~/.config/copr)
+          python3 scripts/copr_project.py
