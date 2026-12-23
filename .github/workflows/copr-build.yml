@@ -1,0 +1,40 @@
+name: Build in COPR
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "*.spec"
+  schedule:
+    # Third-party packages without a spec in this repo
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: COPR package name
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Start COPR builds
+        env:
+          COPR_WEBHOOK: ${{ secrets.WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            push) bash scripts/copr_webhook.sh --changed "$BEFORE" "$GITHUB_SHA" ;;
+            schedule) bash scripts/copr_webhook.sh wezterm utf8proc ;;
+            workflow_dispatch) bash scripts/copr_webhook.sh "$PACKAGE" ;;
+          esac
