@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:    zellij
-Version: 0.46.1
+Version: 0.46.2
 Release: 1%{?dist}
 Summary: A terminal workspace with batteries included
 
