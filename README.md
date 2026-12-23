@@ -1,4 +1,4 @@
-# Autocopr-new
+# Autocopr
 
 ## Description
 
@@ -241,6 +241,12 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [Upstream](https://src.fedoraproject.org/rpms/feh)
 
+### neovim
+
+![neovim status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/neovim/status_image/last_build.png)
+
+[Upstream](https://github.com/agriffis/neovim.git)
+
 ### python-neovim
 
 ![python-neovim status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/python-neovim/status_image/last_build.png)
@@ -252,6 +258,12 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 ![rust-tealdeer status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/rust-tealdeer/status_image/last_build.png)
 
 [Upstream](https://src.fedoraproject.org/rpms/rust-tealdeer)
+
+### tree-sitter
+
+![tree-sitter status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/tree-sitter/status_image/last_build.png)
+
+[Upstream](https://github.com/agriffis/tree-sitter.git)
 
 ### utf8proc
 
