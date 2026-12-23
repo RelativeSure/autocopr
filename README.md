@@ -194,6 +194,12 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![superfile status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/superfile/status_image/last_build.png)
 
+### [tealdeer](tealdeer.spec) v1.9.1
+
+[Upstream](https://github.com/tealdeer-rs/tealdeer)
+
+![tealdeer status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/tealdeer/status_image/last_build.png)
+
 ### [topgrade](topgrade.spec) v18.0.0
 
 [Upstream](https://github.com/topgrade-rs/topgrade)
