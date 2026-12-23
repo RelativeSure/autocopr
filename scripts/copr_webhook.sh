@@ -1,38 +1,43 @@
 #!/bin/bash
+# Start COPR builds through the project's custom webhook.
+# Usage: COPR_WEBHOOK=<url> copr_webhook.sh <package>...
+#        COPR_WEBHOOK=<url> copr_webhook.sh --changed <base> <head>
+set -uo pipefail
 
-if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 <copr webhook url> <github sha>"
+if [ -z "${COPR_WEBHOOK:-}" ]; then
+    echo "::error::COPR_WEBHOOK is empty. Set the WEBHOOK_URL repository secret." >&2
     exit 1
 fi
 
-COPR_WEBHOOK=$1
-GITHUB_SHA=$2
-
-# Optionally respect a root-level exclude_files list when present.
-# This is kept intentionally loose so the script still works on repos that
-# do not have config.yaml in place.
-if [ -f config.yaml ]; then
-    excluded_files=$(awk '/^exclude_files:/{f=1;next} f && /^[[:space:]]*-/{gsub(/^[[:space:]]*-[[:space:]]*/,"",$0);print;next} f{exit}' config.yaml)
-    if [ -n "$excluded_files" ]; then
-        echo "Excluded from COPR builds (config.yaml exclude_files): $excluded_files"
-    fi
+if [ "${1:-}" = "--changed" ]; then
+    files=$(git diff --name-only --diff-filter=d "$2" "$3" -- '*.spec') || exit 1
+    packages=()
+    for file in $files; do
+        packages+=("$(basename "$file" .spec)")
+    done
 else
-    excluded_files=""
+    packages=("$@")
 fi
 
-files_changed=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep '\.spec$')
-echo "Files changed: $files_changed"
+if [ "${#packages[@]}" -eq 0 ]; then
+    echo "No changed specs, nothing to build."
+    exit 0
+fi
 
-for file in $files_changed; do
-    echo "Processing file: $file"
-    filename=$(basename "$file")
-
-    if [ -n "$excluded_files" ] && grep -qxF "$filename" <<<"$excluded_files"; then
-        echo "Skipping $filename: excluded via config.yaml exclude_files"
+failed=0
+for package in "${packages[@]}"; do
+    if [[ ! "$package" =~ ^[A-Za-z0-9._+-]+$ ]]; then
+        echo "::error::Invalid package name: $package"
+        failed=1
         continue
     fi
-
-    filename_without_ext="${filename%.*}"
-    echo "Sending COPR webhook for package $filename_without_ext"
-    curl -X POST "$COPR_WEBHOOK/$filename_without_ext/"
+    # Not retried on HTTP errors, since a repeated POST could start a second build
+    if build=$(curl --silent --show-error --fail-with-body --max-time 60 \
+        -X POST "${COPR_WEBHOOK%/}/$package/"); then
+        echo "$package: started build $build"
+    else
+        echo "::error::$package: COPR did not accept the build"
+        failed=1
+    fi
 done
+exit "$failed"

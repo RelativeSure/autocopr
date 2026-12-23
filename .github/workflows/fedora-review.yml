@@ -1,0 +1,123 @@
+name: fedora-review
+
+# Informational: fedora-review exits 0 even with open review items, so this
+# only fails when the package can't be built or reviewed.
+on:
+  pull_request:
+    paths:
+      - "*.spec"
+  workflow_run:
+    workflows: ["Update spec files"]
+    types:
+      - completed
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Spec name without .spec
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      specs: ${{ steps.detect.outputs.specs }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && 'master' || '' }}
+
+      - id: detect
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) files="$PACKAGE.spec" ;;
+            pull_request) files=$(git diff --name-only --diff-filter=d "$PR_BASE...HEAD" -- '*.spec') ;;
+            workflow_run) files=$(git diff --name-only --diff-filter=d "$RUN_SHA" HEAD -- '*.spec') ;;
+          esac
+          # ghostty takes too long for automatic runs; start it by hand
+          if [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+            files=$(grep -vx 'ghostty.spec' <<<"$files" || true)
+          fi
+          specs=$(sed 's/\.spec$//' <<<"$files" | { grep -E '^[A-Za-z0-9._+-]+$' || true; } | jq -Rnc '[inputs]')
+          echo "Specs to review: $specs"
+          echo "specs=$specs" >> "$GITHUB_OUTPUT"
+
+  review:
+    needs: detect
+    if: needs.detect.outputs.specs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        spec: ${{ fromJSON(needs.detect.outputs.specs) }}
+    container:
+      image: fedora:44
+      # mock needs this. The job has no secrets and a read-only token.
+      options: --privileged
+    env:
+      SPEC: ${{ matrix.spec }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && 'master' || '' }}
+
+      - name: Install review tools
+        run: |
+          dnf -y -q install fedora-review mock rpmdevtools rpmlint
+          useradd -m -G mock reviewer
+          install -d -o reviewer /review
+          install -o reviewer -m 0644 "$SPEC.spec" /review/
+
+      - name: Build the source package and review it
+        run: |
+          cat > /review/run.sh <<'EOF'
+          set -euo pipefail
+          cd /review
+          spectool -g "$SPEC.spec"
+          rpmbuild -bs --define '_sourcedir /review' --define '_srcrpmdir /review' "$SPEC.spec"
+          # Network stays on during the build, as in the COPR project
+          fedora-review --no-colors --rpm-spec -n /review/*.src.rpm \
+            --mock-config fedora-44-x86_64 \
+            --mock-options "--isolation=simple --no-bootstrap-image --no-cleanup-after --no-clean --enable-network"
+          EOF
+          runuser -u reviewer -- env HOME=/home/reviewer SPEC="$SPEC" bash /review/run.sh
+
+      - name: Summarise the review
+        if: always()
+        run: |
+          report=$(find /review -name review.txt -print -quit)
+          {
+            echo "## $SPEC"
+            if [ -z "$report" ]; then
+              echo "No review was produced. See the job log."
+            else
+              echo "Failed review items and rpmlint errors. Many are expected for repackaged binaries."
+              echo '~~~'
+              grep -E '^\[!\]|: E: ' "$report" || echo "None"
+              echo '~~~'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: fedora-review-${{ matrix.spec }}
+          path: |
+            /review/**/review.txt
+            /review/**/review.json
+            /review/**/rpmlint.txt
+            /review/**/build.log

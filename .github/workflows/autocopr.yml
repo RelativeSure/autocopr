@@ -16,11 +16,27 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - uses: aidandenlinger/autocopr@v1
+      - name: Record the starting commit
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: aidandenlinger/autocopr@3b166557464d45700ab4ac4af595de261645db11 # v1
         with:
           mode: "push"
           ignore: |
             lucky-commit.spec
             ghostty.spec
+
+      # Pushes made with GITHUB_TOKEN don't start other push workflows, so the
+      # builds are started here. Runs after a failed update too, because specs
+      # updated before the failure are already pushed.
+      - name: Build updated specs in COPR
+        if: ${{ !cancelled() && steps.base.outputs.sha != '' }}
+        env:
+          COPR_WEBHOOK: ${{ secrets.WEBHOOK_URL }}
+          BASE: ${{ steps.base.outputs.sha }}
+        run: |
+          git fetch --quiet origin "$GITHUB_REF_NAME"
+          bash scripts/copr_webhook.sh --changed "$BASE" FETCH_HEAD
