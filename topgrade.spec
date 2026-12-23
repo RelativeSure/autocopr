@@ -2,15 +2,17 @@
 
 Name:    topgrade
 Version: 18.0.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Upgrade all the things
 
-License: GPL-3.0-or-later
+License: GPL-3.0-or-later AND GPL-3.0-only
 # https://github.com/topgrade-rs/topgrade/releases/download/v16.0.1/topgrade-v16.0.1-x86_64-unknown-linux-musl.tar.gz
 URL:     https://github.com/topgrade-rs/topgrade
 Source:  %{url}/releases/download/v%{version}/%{name}-v%{version}-x86_64-unknown-linux-musl.tar.gz
 Source1: https://raw.githubusercontent.com/topgrade-rs/topgrade/v%{version}/README.md
 Source2: https://raw.githubusercontent.com/topgrade-rs/topgrade/v%{version}/LICENSE
+# Source code for the GPL binary
+Source3: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 %description
 Keeping your system up to date usually involves invoking multiple package

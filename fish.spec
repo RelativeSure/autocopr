@@ -2,10 +2,10 @@
 
 Name:    fish
 Version: 4.10.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: The user-friendly command line shell
 
-License: MIT
+License: GPL-2.0-only AND LGPL-2.0-or-later AND MIT AND PSF-2.0 AND Apache-2.0 AND CC0-1.0 AND Unicode-3.0 AND Unicode-DFS-2016 AND Zlib
 URL:     https://github.com/fish-shell/fish-shell
 Source:  %{url}/releases/download/%{version}/fish-%{version}.tar.xz
 Source1: https://raw.githubusercontent.com/fish-shell/fish-shell/%{version}/README.rst
@@ -54,7 +54,7 @@ fi
 # Documentation (license.html is packaged separately as %%license below)
 %exclude %{_docdir}/fish/license.html
 %doc %{_docdir}/fish
-%license LICENSE
+%license LICENSE doc_src/license.rst
 # Executable files
 %attr(0755,root,root) %{_bindir}/fish
 %attr(0755,root,root) %{_bindir}/fish_indent
