@@ -4,6 +4,8 @@ from collections import namedtuple
 from copr.v3 import Client
 from packages import packagelist, thirdparty_packages_dict
 
+GITHUB_URL = "https://github.com/RelativeSure/autocopr"
+
 # COPR API Client
 client = Client.create_from_config_file()
 
@@ -19,7 +21,7 @@ def thirdparty_pkgs():
     ]
 
     for pkg in thirdparty_pkgs_array:
-        package_list.append(pkg.name)
+        package_list.append((pkg.name, pkg.source_dict["clone_url"]))
     return package_list
 
 
@@ -38,14 +40,16 @@ The following packages are installed from a 3rd party source than the autocopr r
 
 """
 
-    for thirdparty_package in thirdparty_package_array:
-        readme_content += f"**`{thirdparty_package}`**\n"
+    for name, url in thirdparty_package_array:
+        readme_content += f"**`{name}`** ( [Source]({url}) )\n\n"
 
     readme_content += "### **List of packages from relativesure/autocopr github repo**\n"
 
     for name, url, version in package_array:
         print(f"Name: {name} URL: {url} Version: {version}")
-        readme_content += f"**`{name}`** ( [Upstream]({url}) )\n\n"
+        readme_content += (
+            f"**`{name}`** ( [Spec]({GITHUB_URL}/blob/master/{name}.spec) | [Upstream]({url}) )\n\n"
+        )
 
     instructions_content = """### **Enable COPR repo**
 $`sudo dnf copr enable relativesure/all-packages`
@@ -57,8 +61,8 @@ $`sudo dnf install"""
         print(f"Name: {name} URL: {url} Version: {version}")
         instructions_content += f" {name}"
 
-    for thirdparty_package in thirdparty_package_array:
-        instructions_content += f" {thirdparty_package}"
+    for name, _ in thirdparty_package_array:
+        instructions_content += f" {name}"
 
     instructions_content += "`"
 
@@ -68,7 +72,7 @@ $`sudo dnf install"""
         # chroots are left out on purpose: COPR disables any that are not listed
         description=readme_content,
         instructions=instructions_content,
-        homepage="https://github.com/RelativeSure/autocopr",
+        homepage=GITHUB_URL,
         unlisted_on_hp=False,
         enable_net=True,
         follow_fedora_branching=True,
