@@ -73,7 +73,6 @@ def thirdparty_packages_dict():
         ("dua-cli", "https://src.fedoraproject.org/rpms/rust-dua-cli", "rawhide", "rust-dua-cli.spec"),
         ("feh", "https://src.fedoraproject.org/rpms/feh", "rawhide", "feh.spec"),
         ("neovim", "https://github.com/agriffis/neovim.git", "copr", None, None),
-        ("rust-tealdeer", "https://src.fedoraproject.org/rpms/rust-tealdeer", "f44", "rust-tealdeer.spec"),
         ("tree-sitter", "https://github.com/agriffis/tree-sitter.git", "copr", None, None),
         ("utf8proc", "https://github.com/agriffis/utf8proc", "copr", None, None),
         ("wezterm", "https://github.com/wez/wezterm.git", None, None, None, "make_srpm"),
