@@ -3,13 +3,14 @@
 
 Name:    bottom
 Version: 0.15.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Yet another cross-platform graphical process and system monitor
 
 License: MIT
 URL: https://github.com/ClementTsang/bottom
 Source: %{url}/releases/download/%{version}/%{name}_x86_64-unknown-linux-gnu.tar.gz
 Source01: %{url}/releases/download/%{version}/manpage.tar.gz
+Source02: https://raw.githubusercontent.com/ClementTsang/bottom/%{version}/LICENSE#/%{name}-LICENSE
 
 %description
 A customizable cross-platform graphical process/system monitor for the terminal.
@@ -19,6 +20,7 @@ Supports Linux, macOS, and Windows. Inspired by gtop, gotop, and htop.
 %autosetup -c
 # Dump the manpage in this folder without deleting our binary
 %autosetup -T -D -c -a 01
+cp %{SOURCE2} LICENSE
 
 %build
 
@@ -37,6 +39,7 @@ install -v -p -D -m 0644 %{binary_name}.1.gz %{buildroot}%{_mandir}/man1/%{binar
 %{buildroot}%{_bindir}/%{binary_name} --version
 
 %files
+%license LICENSE
 %{_bindir}/%{binary_name}
 %{bash_completions_dir}/%{binary_name}
 %{fish_completions_dir}/%{binary_name}.fish

@@ -2,13 +2,15 @@
 
 Name:    uv
 Version: 0.14.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: An extremely fast Python package and project manager, written in Rust
 
-License:    MIT
+License:    MIT OR Apache-2.0
 URL:        https://github.com/astral-sh/uv
 Source:     %{url}/releases/download/%{version}/%{name}-x86_64-unknown-linux-musl.tar.gz
 Source1:    https://raw.githubusercontent.com/astral-sh/uv/%{version}/README.md
+Source2:    https://raw.githubusercontent.com/astral-sh/uv/%{version}/LICENSE-MIT#/%{name}-LICENSE-MIT
+Source3:    https://raw.githubusercontent.com/astral-sh/uv/%{version}/LICENSE-APACHE#/%{name}-LICENSE-APACHE
 
 %description
 uv is a single tool that replaces pip, pip-tools, pipx, poetry, pyenv,
@@ -27,6 +29,8 @@ the creators of Ruff.
 %autosetup -c -n %{name}
 
 cp %{SOURCE1} CONFIGURATION.md
+cp %{SOURCE2} LICENSE-MIT
+cp %{SOURCE3} LICENSE-APACHE
 
 %build
 
@@ -36,6 +40,7 @@ install -p -D %{name}-x86_64-unknown-linux-musl/%{name} %{buildroot}%{_bindir}/%
 install -p -D %{name}-x86_64-unknown-linux-musl/uvx %{buildroot}%{_bindir}/uvx
 
 %files
+%license LICENSE-MIT LICENSE-APACHE
 %doc CONFIGURATION.md
 %{_bindir}/%{name}
 %{_bindir}/uvx
