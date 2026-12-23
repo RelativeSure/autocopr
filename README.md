@@ -176,6 +176,12 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![nvm status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/nvm/status_image/last_build.png)
 
+### [sofka](sofka.spec) v0.44.1
+
+[Upstream](https://github.com/nklmilojevic/sofka)
+
+![sofka status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/sofka/status_image/last_build.png)
+
 ### [starship](starship.spec) v1.28.1
 
 [Upstream](https://github.com/starship/starship)
