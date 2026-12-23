@@ -40,8 +40,9 @@ for pkg in thirdparty_pkgs_array:
         "scm",
         {
             "clone_url": clone_url,
-            "subdirectory": subdirectory,
-            "spec": specfile,
+            "committish": pkg.source_dict["committish"] or "",
+            "subdirectory": subdirectory or "",
+            "spec": specfile or "",
             "scm_type": "git",
             "source_build_method": source_build_method,
         },

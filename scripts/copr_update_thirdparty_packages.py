@@ -5,7 +5,7 @@ from copr.v3 import Client
 from packages import thirdparty_packages_dict
 
 # COPR API Client
-client = Client.create_from_config_file("copr")
+client = Client.create_from_config_file()
 
 
 def main():

@@ -22,7 +22,7 @@ for pkg in thirdparty_pkgs_array:
     if name and url:
         thirdparty_package_array.append((name, url))
 
-readme_content = """# Autocopr-new
+readme_content = """# Autocopr
 
 ## Description
 
