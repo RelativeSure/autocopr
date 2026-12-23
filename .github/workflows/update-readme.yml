@@ -71,7 +71,7 @@ jobs:
           python-version: "3.15"
 
       - name: Install dependencies
-        run: python3 -m pip install copr==2.10
+        run: python3 -m pip install -r scripts/requirements.txt
 
       # COPR_API_CONFIG is the file from https://copr.fedorainfracloud.org/api/.
       # The key in it expires after six months.

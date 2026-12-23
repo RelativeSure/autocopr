@@ -45,5 +45,11 @@ jobs:
       - name: Generate the README
         run: python3 scripts/create_readme.py
 
+      # Tries Renovate's updates to copr before they merge
+      - name: Install the COPR client
+        run: |
+          python3 -m pip install -r scripts/requirements.txt
+          python3 -c "from copr.v3 import Client"
+
       - name: Check that renovate.json is valid JSON
         run: jq empty renovate.json
