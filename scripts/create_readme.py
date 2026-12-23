@@ -4,6 +4,10 @@ from collections import namedtuple
 
 from packages import packagelist, thirdparty_packages_dict
 
+COPR_PACKAGE_URL = (
+    "https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package"
+)
+
 package_array = packagelist()
 thirdparty_package_array = []
 
@@ -37,9 +41,9 @@ for name, url, version in package_array:
     readme_content += f"""
 ### [{name}]({name}.spec) v{version}
 
-[Upstream]({url})
+[Upstream]({url}) | [COPR]({COPR_PACKAGE_URL}/{name}/)
 
-![{name} status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/{name}/status_image/last_build.png)
+[![{name} status]({COPR_PACKAGE_URL}/{name}/status_image/last_build.png)]({COPR_PACKAGE_URL}/{name}/)
 """
 
 readme_content += """
@@ -53,9 +57,9 @@ for name, url in thirdparty_package_array:
     readme_content += f"""
 ### {name}
 
-![{name} status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/{name}/status_image/last_build.png)
+[![{name} status]({COPR_PACKAGE_URL}/{name}/status_image/last_build.png)]({COPR_PACKAGE_URL}/{name}/)
 
-[Upstream]({url})
+[Upstream]({url}) | [COPR]({COPR_PACKAGE_URL}/{name}/)
 """
 
 readme_path = pathlib.Path("README.md")
