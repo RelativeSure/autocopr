@@ -68,7 +68,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![fnm status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/fnm/status_image/last_build.png)
 
-### [ghostty](ghostty.spec) v1.3.1
+### [ghostty](ghostty.spec) v1.4.0
 
 [Upstream](https://github.com/ghostty-org/ghostty)
 
