@@ -21,6 +21,16 @@
         "major"
       ],
       "enabled": false
+    },
+    {
+      "description": "The job that uses copr has the COPR API key. Wait, so that a bad release can be noticed before it is merged.",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "copr"
+      ],
+      "minimumReleaseAge": "7 days"
     }
   ]
 }
