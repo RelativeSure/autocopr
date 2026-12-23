@@ -29,6 +29,21 @@ jobs:
             lucky-commit.spec
             ghostty.spec
 
+      # These projects publish tags but no GitHub release, so the action above
+      # ignores them. Updates that succeeded are pushed even if another failed.
+      - name: Update specs that follow version tags
+        if: ${{ !cancelled() && steps.base.outputs.sha != '' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          status=0
+          python3 scripts/update_tagged_specs.py || status=1
+          if [ "$(git rev-list --count "@{upstream}..HEAD")" -gt 0 ]; then
+            git pull --quiet --rebase
+            git push --quiet
+          fi
+          exit "$status"
+
       # Pushes made with GITHUB_TOKEN don't start other push workflows, so the
       # builds are started here. Runs after a failed update too, because specs
       # updated before the failure are already pushed.

@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Update specs whose upstream publishes version tags but no GitHub release.
+
+The updater action only follows GitHub releases, so these specs are on its
+ignore list and handled here. Each update becomes its own commit. Nothing is
+pushed. Run from the repository root.
+"""
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.request
+
+TAG = re.compile(r"refs/tags/v(\d+)\.(\d+)\.(\d+)$")
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "autocopr"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read().decode()
+
+
+def latest_version(repo):
+    refs = subprocess.run(
+        ["git", "ls-remote", "--tags", "--refs", f"https://github.com/{repo}"],
+        check=True, capture_output=True, text=True, timeout=120,
+    ).stdout
+    versions = [tuple(map(int, m.groups())) for m in map(TAG.search, refs.splitlines()) if m]
+    if not versions:
+        raise ValueError(f"no vX.Y.Z tags in {repo}")
+    return max(versions)
+
+
+def substitute(pattern, value, text):
+    text, count = re.subn(pattern, lambda m: m[1] + value, text, flags=re.MULTILINE)
+    if count != 1:
+        raise ValueError(f"expected one match for {pattern!r}, found {count}")
+    return text
+
+
+def update_zig(text, version):
+    """Use the Zig release that this ghostty version asks for."""
+    manifest = fetch(f"https://raw.githubusercontent.com/ghostty-org/ghostty/v{version}/build.zig.zon")
+    match = re.search(r'\.minimum_zig_version\s*=\s*"(\d+\.\d+\.\d+)"', manifest)
+    if not match:
+        raise ValueError("no released Zig version in ghostty's build.zig.zon")
+    zig = match[1]
+    downloads = json.loads(fetch("https://ziglang.org/download/index.json"))[zig]
+    text = substitute(r"^(%global zigver ).*$", zig, text)
+    for arch in ("x86_64", "aarch64"):
+        checksum = downloads[f"{arch}-linux"]["shasum"]
+        if not re.fullmatch(r"[0-9a-f]{64}", checksum):
+            raise ValueError(f"unexpected Zig checksum for {arch}")
+        text = substitute(rf"^(%global zig_sha256_{arch} ).*$", checksum, text)
+    return text
+
+
+PACKAGES = {
+    "ghostty": ("ghostty-org/ghostty", update_zig),
+    "lucky-commit": ("not-an-aardvark/lucky-commit", None),
+}
+
+
+def update(name, repo, extra):
+    spec = pathlib.Path(f"{name}.spec")
+    text = spec.read_text(encoding="utf-8")
+    current = re.search(r"^Version:\s*(\d+)\.(\d+)\.(\d+)\s*$", text, re.MULTILINE)
+    if not current:
+        raise ValueError("no X.Y.Z version in the spec")
+    latest = latest_version(repo)
+    if latest <= tuple(map(int, current.groups())):
+        print(f"{name}: up to date")
+        return
+    version = ".".join(map(str, latest))
+    text = substitute(r"^(Version:\s*).*$", version, text)
+    text = substitute(r"^(Release:\s*).*$", "1%{?dist}", text)
+    if extra:
+        text = extra(text, version)
+    spec.write_text(text, encoding="utf-8")
+    subprocess.run(["git", "commit", "--quiet", "-m", f"Update {name} to {version}", "--", str(spec)], check=True)
+    print(f"{name}: updated to {version}")
+
+
+def main():
+    failed = False
+    for name, (repo, extra) in PACKAGES.items():
+        try:
+            update(name, repo, extra)
+        except Exception as error:  # one broken upstream must not block the others
+            print(f"::error::{name}: {error}")
+            failed = True
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())
