@@ -2,7 +2,8 @@
 """Update specs whose upstream publishes version tags but no GitHub release.
 
 The updater action only follows GitHub releases, so these specs are on its
-ignore list and handled here. Each update becomes its own commit. Nothing is
+ignore list and handled here. It also keeps superfile's library sources in step
+with the version that the action has already updated. Each update becomes its own commit. Nothing is
 pushed. Run from the repository root.
 """
 import json
@@ -88,6 +89,29 @@ def update(name, repo, extra):
     print(f"{name}: updated to {version}")
 
 
+def sync_superfile():
+    """Match the bundled library sources to the packaged superfile version."""
+    spec = pathlib.Path("superfile.spec")
+    text = spec.read_text(encoding="utf-8")
+    version = re.search(r"^Version:\s*(\S+)\s*$", text, re.MULTILINE)[1]
+    modules = fetch(f"https://raw.githubusercontent.com/yorukot/superfile/v{version}/go.mod")
+    updated = text
+    for macro, module in (
+        ("go_exiftool_version", "github.com/barasher/go-exiftool"),
+        ("go_zoxide_version", "github.com/lazysegtree/go-zoxide"),
+    ):
+        match = re.search(rf"^\s*(?:require\s+)?{re.escape(module)} v(\d+\.\d+\.\d+)\s*(?://.*)?$", modules, re.MULTILINE)
+        if not match:
+            raise ValueError(f"no released version of {module} in go.mod")
+        updated = substitute(rf"^(%global {macro} ).*$", match[1], updated)
+    if updated == text:
+        print("superfile libraries: up to date")
+        return
+    spec.write_text(updated, encoding="utf-8")
+    subprocess.run(["git", "commit", "--quiet", "-m", "Update superfile library sources", "--", str(spec)], check=True)
+    print("superfile libraries: updated")
+
+
 def main():
     failed = False
     for name, (repo, extra) in PACKAGES.items():
@@ -96,6 +120,11 @@ def main():
         except Exception as error:  # one broken upstream must not block the others
             print(f"::error::{name}: {error}")
             failed = True
+    try:
+        sync_superfile()
+    except Exception as error:
+        print(f"::error::superfile: {error}")
+        failed = True
     return failed
 
 
