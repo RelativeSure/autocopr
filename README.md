@@ -170,6 +170,12 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![msedit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/msedit/status_image/last_build.png)
 
+### [neovim](neovim.spec) v0.13.0
+
+[Upstream](https://github.com/neovim/neovim)
+
+![neovim status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/neovim/status_image/last_build.png)
+
 ### [nvm](nvm.spec) v0.42.0
 
 [Upstream](https://github.com/nvm-sh/nvm)
