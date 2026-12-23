@@ -39,8 +39,14 @@ def substitute(pattern, value, text):
     return text
 
 
-def update_zig(text, version):
+def update_ghostty(text, version):
     """Use the Zig release that this ghostty version asks for."""
+    # The archive can appear later than the tag. Fail until it exists, so that
+    # the next run tries again instead of starting a build that cannot work.
+    archive = f"https://release.files.ghostty.org/{version}/ghostty-{version}.tar.gz"
+    urllib.request.urlopen(
+        urllib.request.Request(archive, method="HEAD", headers={"User-Agent": "autocopr"}), timeout=60
+    ).close()
     manifest = fetch(f"https://raw.githubusercontent.com/ghostty-org/ghostty/v{version}/build.zig.zon")
     match = re.search(r'\.minimum_zig_version\s*=\s*"(\d+\.\d+\.\d+)"', manifest)
     if not match:
@@ -57,7 +63,7 @@ def update_zig(text, version):
 
 
 PACKAGES = {
-    "ghostty": ("ghostty-org/ghostty", update_zig),
+    "ghostty": ("ghostty-org/ghostty", update_ghostty),
     "lucky-commit": ("not-an-aardvark/lucky-commit", None),
 }
 

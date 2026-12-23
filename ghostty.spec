@@ -13,14 +13,19 @@
 
 Name:           ghostty
 Version:        1.4.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Fast, feature-rich, cross-platform terminal emulator
 
-License:        MIT
+# ghostty is MIT. The shell integration (GPLv3+), the Nautilus extension (GPLv2+),
+# the z2d library (MPL) and the embedded fonts (OFL) have their own licences.
+License:        MIT AND GPL-3.0-or-later AND GPL-2.0-or-later AND MPL-2.0 AND OFL-1.1
 URL:            https://github.com/ghostty-org/ghostty
-Source0:        https://github.com/ghostty-org/ghostty/archive/refs/tags/v%{version}.tar.gz
+# The release archive has the generated GTK files. Building from the Git archive
+# needs a newer blueprint-compiler than Fedora 43 has.
+Source0:        https://release.files.ghostty.org/%{version}/ghostty-%{version}.tar.gz
 Source1:        https://ziglang.org/download/%{zigver}/zig-x86_64-linux-%{zigver}.tar.xz
 Source2:        https://ziglang.org/download/%{zigver}/zig-aarch64-linux-%{zigver}.tar.xz
+Source3:        https://www.gnu.org/licenses/gpl-3.0.txt#/%{name}-gpl-3.0.txt
 
 ExclusiveArch: x86_64 aarch64
 
@@ -80,6 +85,10 @@ tar -xf %{SOURCE1} -C ../zig-toolchain --strip-components=1
 tar -xf %{SOURCE2} -C ../zig-toolchain --strip-components=1
 %endif
 
+cp -p src/font/res/OFL.txt LICENSE.fonts-OFL
+cp -p vendor/nerd-fonts/LICENSE LICENSE.nerd-fonts
+cp -p %{SOURCE3} LICENSE.GPL-3.0
+
 %build
 # Zig downloads ghostty's dependencies here and checks each one against the
 # hash in build.zig.zon, so this needs network access during the build.
@@ -126,7 +135,7 @@ rm -f %{buildroot}%{_prefix}/lib/libghostty-vt.a %{buildroot}%{_prefix}/share/pk
 %{buildroot}%{_bindir}/ghostty --version
 
 %files -f com.mitchellh.ghostty.lang
-%license LICENSE
+%license LICENSE LICENSE.fonts-OFL LICENSE.nerd-fonts LICENSE.GPL-3.0
 %{_bindir}/ghostty
 %{_prefix}/share/applications/com.mitchellh.ghostty.desktop
 %{_prefix}/share/bash-completion/completions/ghostty.bash
