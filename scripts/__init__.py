@@ -1,1 +1,1 @@
-"""Helper scripts for autocopr-new."""
+"""Helper scripts for autocopr."""

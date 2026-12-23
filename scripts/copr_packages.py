@@ -1,6 +1,6 @@
 #!/bin/env python3
 from copr.v3 import Client
-from scripts.packages import packagelist
+from packages import packagelist
 
 package_array = packagelist()
 
@@ -15,8 +15,10 @@ for name, url, version in package_array:
         name,  # package name
         "scm",  # source type
         {
-            "clone_url": "https://github.com/RelativeSure/autocopr-new",
-            "subdirectory": ".",
+            "clone_url": "https://github.com/RelativeSure/autocopr",
+            # Send empty values explicitly: COPR keeps the old value of omitted keys
+            "committish": "",
+            "subdirectory": "",
             "spec": f"{name}.spec",
             "scm_type": "git",
             "source_build_method": "rpkg",

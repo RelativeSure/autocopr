@@ -26,13 +26,6 @@ def thirdparty_pkgs():
 def main():
     package_array = packagelist()
 
-    fedora_version_list = ["fedora-40-x86_64", "fedora-41-x86_64"]
-    fedora_rawhide_version_list = [
-        "fedora-40-x86_64",
-        "fedora-41-x86_64",
-        "fedora-rawhide-x86_64",
-    ]
-
     thirdparty_package_array = thirdparty_pkgs()
 
     readme_content = """This COPR repo is for personal and work use.
@@ -41,14 +34,14 @@ Please go ahead and use this copr repo, be aware that the repo might be abandone
 
 Feel free to create a GitHub issue if there's any issues with the packages.
 
-The following packages are installed from a 3rd party source than the autocopr-new repo.
+The following packages are installed from a 3rd party source than the autocopr repo.
 
 """
 
     for thirdparty_package in thirdparty_package_array:
         readme_content += f"**`{thirdparty_package}`**\n"
 
-    readme_content += "### **List of packages from relativesure/autocopr-new github repo**\n"
+    readme_content += "### **List of packages from relativesure/autocopr github repo**\n"
 
     for name, url, version in package_array:
         print(f"Name: {name} URL: {url} Version: {version}")
@@ -72,22 +65,14 @@ $`sudo dnf install"""
     client.project_proxy.edit(
         "relativesure",
         "all-packages",
-        fedora_rawhide_version_list,
+        # chroots are left out on purpose: COPR disables any that are not listed
         description=readme_content,
         instructions=instructions_content,
-        homepage="https://github.com/RelativeSure/autocopr-new",
+        homepage="https://github.com/RelativeSure/autocopr",
         unlisted_on_hp=False,
         enable_net=True,
         follow_fedora_branching=True,
     )
-
-    for chroot_name in fedora_version_list:
-        client.project_chroot_proxy.edit(
-            "relativesure",
-            "all-packages",
-            chroot_name,
-            additional_repos="https://repos.fyralabs.com/terra$releasever/",
-        )
 
 
 if __name__ == "__main__":

@@ -19,6 +19,8 @@ CLI to install, manage & troubleshoot Kubernetes clusters running Cilium.
 %autosetup -n cilium-cli-%{version}
 
 %build
+# Upstream may need a newer Go than Fedora ships; let go fetch it
+export GOTOOLCHAIN=auto
 export CGO_CPPFLAGS="${CPPFLAGS}"
 export CGO_CFLAGS="${CFLAGS}"
 export CGO_CXXFLAGS="${CXXFLAGS}"

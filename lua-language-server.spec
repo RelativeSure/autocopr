@@ -31,37 +31,35 @@ popd
 
 %install
 cd lua-language-server
-mkdir -p %{buildroot}%{_bindir}
-mkdir -p %{buildroot}%{_libexecdir}/%{name}
-mkdir -p %{buildroot}%{_datadir}/%{name}
+root=%{buildroot}%{_libexecdir}/%{name}
+mkdir -p %{buildroot}%{_bindir} "$root"
 
-# Install support files, then symlink the bindir entry to the libexec
-# copy instead of installing the binary twice (avoids hardlinking across
-# what may be separate partitions for /usr/bin and /usr/libexec)
-cp -r bin/* %{buildroot}%{_libexecdir}/%{name}/
-ln -s %{_libexecdir}/%{name}/lua-language-server %{buildroot}%{_bindir}/%{name}
-cp -r meta %{buildroot}%{_datadir}/%{name}/
-cp -r locale %{buildroot}%{_datadir}/%{name}/
+# The server treats the parent of the binary's directory as its root and
+# loads main.lua, script/, meta/ and locale/ from there
+cp -r bin main.lua debugger.lua changelog.md script meta locale "$root/"
 
-# Drop .git gitlink files left over from the submodule checkouts; they're
-# not real repos and have no business being shipped in the package
-find %{buildroot}%{_datadir}/%{name}/meta -name '.git' -delete
+# Drop .git gitlink files left over from the submodule checkouts
+find "$root" -name '.git' -delete
+
+# The default log and meta paths are inside the root, which users can't write
+cat > %{buildroot}%{_bindir}/%{name} <<'EOF'
+#!/bin/sh
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/lua-language-server"
+exec %{_libexecdir}/%{name}/bin/lua-language-server \
+    --logpath="$cache/log" --metapath="$cache/meta" "$@"
+EOF
+chmod 0755 %{buildroot}%{_bindir}/%{name}
 
 %check
-# The binary has no --version/--help flag; run with no arguments, it
-# starts an LSP server loop that blocks reading stdin, so it can't be
-# smoke-tested by invoking it directly without risking a hung build.
-# Instead verify the compiled binary and its runtime-required main.lua
-# are both present and executable in the expected layout.
-test -x %{buildroot}%{_libexecdir}/%{name}/lua-language-server
-test -f %{buildroot}%{_libexecdir}/%{name}/main.lua
+# Fails if the runtime files are missing or misplaced
+%{buildroot}%{_libexecdir}/%{name}/bin/lua-language-server \
+    --logpath="$PWD/check-log" --metapath="$PWD/check-meta" --version
 
 %files
 %doc lua-language-server/README.md
 %license lua-language-server/LICENSE
 %{_bindir}/%{name}
 %{_libexecdir}/%{name}/
-%{_datadir}/%{name}/
 
 %changelog
 %autochangelog
