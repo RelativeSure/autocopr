@@ -2,7 +2,7 @@
 
 Name:    lucky-commit
 Version: 2.2.5
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Customize your git commit hashes
 
 License: MIT
@@ -12,6 +12,8 @@ Source0: %{url}/archive/refs/tags/v%{version}.tar.gz
 BuildRequires: cargo
 BuildRequires: rust
 BuildRequires: git
+
+Requires: git-core
 
 %description
 %{summary}.

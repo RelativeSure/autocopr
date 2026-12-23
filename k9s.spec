@@ -2,7 +2,7 @@
 
 Name:    k9s
 Version: 0.60.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Kubernetes CLI To Manage Your Clusters In Style!
 
 License: Apache-2.0
@@ -31,7 +31,7 @@ go build \
     -buildmode=pie \
     -mod=readonly \
     -modcacherw \
-    -ldflags "-linkmode=external -X main.version=%{version}"
+    -ldflags "-linkmode=external -X github.com/derailed/k9s/cmd.version=v%{version}"
 
 %install
 rm -rf %{buildroot} && mkdir -p %{buildroot}%{_bindir}/ && cd k9s-%{version}
@@ -40,7 +40,8 @@ mkdir -p %{buildroot}%{_datadir}/licenses/%{name}/
 install -m 0644 LICENSE %{buildroot}%{_datadir}/licenses/%{name}/
 
 %check
-%{buildroot}%{_bindir}/k9s version
+# Fails if the version flag no longer matches the upstream variable
+%{buildroot}%{_bindir}/k9s version --short | grep -F 'v%{version}'
 
 %verifyscript
 %{_bindir}/k9s version

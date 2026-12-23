@@ -2,7 +2,7 @@
 
 Name:    has
 Version: 1.6.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Checks presence of command line tools and their versions on the path
 BuildArch: noarch
 
@@ -13,6 +13,10 @@ Source0: https://github.com/kdabir/has/archive/v%{version}.tar.gz
 BuildRequires: bash
 BuildRequires: git
 BuildRequires: make
+BuildRequires: ncurses
+
+# tput, used for coloured output
+Requires: ncurses
 
 %description
 has checks presence of various command line tools on the PATH and
