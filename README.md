@@ -224,7 +224,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 ![volta status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/volta/status_image/last_build.png)
 
-### [zellij](zellij.spec) v0.46.1
+### [zellij](zellij.spec) v0.46.2
 
 [Upstream](https://github.com/zellij-org/zellij)
 
