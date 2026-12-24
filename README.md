@@ -158,13 +158,13 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![lucky-commit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/)
 
-### [mise](mise.spec) v2026.12.15
+### [mise](mise.spec) v2026.12.16
 
 [Upstream](https://github.com/jdx/mise) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/mise/)
 
 [![mise status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/mise/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/mise/)
 
-### [msedit](msedit.spec) v2.0.0
+### [msedit](msedit.spec) v2.1.0
 
 [Upstream](https://github.com/microsoft/edit) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/msedit/)
 
