@@ -2,7 +2,7 @@
 %global raw_ghuc https://raw.githubusercontent.com/bvaisvil/zenith/
 
 Name:    zenith
-Version: 0.15.1
+Version: 0.15.2
 Release: 1%{?dist}
 Summary: Terminal system monitor with zoom-able charts for CPU, GPU, network, and disk
 
