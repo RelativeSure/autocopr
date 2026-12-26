@@ -26,7 +26,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![bandwhich status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/bandwhich/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/bandwhich/)
 
-### [bottom](bottom.spec) v0.16.0
+### [bottom](bottom.spec) v0.16.1
 
 [Upstream](https://github.com/ClementTsang/bottom) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/bottom/)
 
@@ -122,7 +122,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![lazydocker status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lazydocker/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lazydocker/)
 
-### [lazygit](lazygit.spec) v0.68.0
+### [lazygit](lazygit.spec) v0.69.0
 
 [Upstream](https://github.com/jesseduffield/lazygit) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lazygit/)
 
@@ -158,7 +158,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![lucky-commit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/)
 
-### [mise](mise.spec) v2026.12.17
+### [mise](mise.spec) v2026.12.18
 
 [Upstream](https://github.com/jdx/mise) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/mise/)
 
