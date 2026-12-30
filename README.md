@@ -32,7 +32,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![bottom status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/bottom/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/bottom/)
 
-### [chezmoi](chezmoi.spec) v2.75.0
+### [chezmoi](chezmoi.spec) v2.75.1
 
 [Upstream](https://github.com/twpayne/chezmoi) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/chezmoi/)
 
@@ -212,7 +212,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![topgrade status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/topgrade/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/topgrade/)
 
-### [usage](usage.spec) v7.8.0
+### [usage](usage.spec) v8.0.0
 
 [Upstream](https://github.com/jdx/usage) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/usage/)
 
