@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:    atuin
-Version: 18.30.0
+Version: 18.30.1
 Release: 1%{?dist}
 Summary: Magical shell history
 
