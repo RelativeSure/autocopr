@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:    mise
-Version: 2026.12.22
+Version: 2026.12.23
 Release: 1%{?dist}
 Summary: Dev tools, env vars, task runner
 
