@@ -158,7 +158,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![lucky-commit status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/lucky-commit/)
 
-### [mise](mise.spec) v2026.12.23
+### [mise](mise.spec) v2027.1.0
 
 [Upstream](https://github.com/jdx/mise) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/mise/)
 
@@ -206,7 +206,7 @@ This COPR repo is for personal and work use. Please go ahead and use this copr r
 
 [![tealdeer status](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/tealdeer/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/tealdeer/)
 
-### [topgrade](topgrade.spec) v18.0.0
+### [topgrade](topgrade.spec) v18.1.1
 
 [Upstream](https://github.com/topgrade-rs/topgrade) | [COPR](https://copr.fedorainfracloud.org/coprs/relativesure/all-packages/package/topgrade/)
 
