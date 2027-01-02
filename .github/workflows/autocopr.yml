@@ -22,7 +22,7 @@ jobs:
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: aidandenlinger/autocopr@3b166557464d45700ab4ac4af595de261645db11 # v1
+      - uses: aidandenlinger/autocopr@c30804eef8ed945b8d0b16003601ff414844b1f6 # v1
         with:
           mode: "push"
           ignore: |
