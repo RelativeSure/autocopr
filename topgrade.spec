@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:    topgrade
-Version: 18.0.0
-Release: 2%{?dist}
+Version: 18.1.1
+Release: 1%{?dist}
 Summary: Upgrade all the things
 
 License: GPL-3.0-or-later AND GPL-3.0-only
